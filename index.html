@@ -3,88 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Universal Scripture Engine</title>
+<title>Universal Scripture Engine - Boonism</title>
 <style>
-html, body {
-    margin: 0;
-    padding: 0;
-    background: #0f172a;
-    color: #e2e8f0;
-    font-family: sans-serif;
-    min-height: 100vh;
-}
-body {
-    display: flex;
-    flex-direction: column;
-}
-.header {
-    text-align: center;
-    padding: 12px;
-    background: #1e293b;
-    border-bottom: 2px solid #38bdf8;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-.header h1 {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #38bdf8;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-.chat-box {
-    flex-grow: 1;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-bottom: 80px; 
-}
-.message {
-    padding: 12px 14px;
-    border-radius: 12px;
-    max-width: 90%;
-    line-height: 1.5;
-    font-size: .95rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-.system-msg {
-    background: #334155;
-    align-self: center;
-    font-size: .85em;
-    text-align: center;
-    color: #cbd5e1;
-    border-radius: 20px;
-    padding: 8px 16px;
-    max-width: 95%;
-    line-height: 1.6;
-}
-.verse-analysis {
-    background: #1e3a8a;
-    border: 2px solid #60a5fa;
-    align-self: center;
-    font-size: .9em;
-    color: #bfdbfe;
-    border-radius: 12px;
-    padding: 15px;
-    max-width: 95%;
-    line-height: 1.6;
-    font-style: italic;
-}
-/* Style for the Read Full Text Button */
-.read-full-btn {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 6px 12px;
-    background: #3b82f6;
-    color: white;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: bold;
-    font-style: normal;
-}
+html, body { margin: 0; padding: 0; background: #0f172a; color: #e2e8f0; font-family: sans-serif; min-height: 100vh; }
+body { display: flex; flex-direction: column; }
+.header { text-align: center; padding: 12px; background: #1e293b; border-bottom: 2px solid #38bdf8; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+.header h1 { margin: 0; font-size: 1.2rem; color: #38bdf8; font-weight: 700; letter-spacing: 0.5px; }
+.github-btn { background: #334155; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 0.8rem; font-weight: bold; border: 1px solid #475569; }
+.github-btn:hover { background: #475569; }
+.chat-box { flex-grow: 1; padding: 15px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 80px; }
+.message { padding: 12px 14px; border-radius: 12px; max-width: 90%; line-height: 1.5; font-size: .95rem; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.system-msg { background: #334155; align-self: center; font-size: .85em; text-align: center; color: #cbd5e1; border-radius: 20px; padding: 8px 16px; max-width: 95%; line-height: 1.6; }
+.verse-analysis { background: #1e3a8a; border: 2px solid #60a5fa; align-self: center; font-size: .9em; color: #bfdbfe; border-radius: 12px; padding: 15px; max-width: 95%; line-height: 1.6; font-style: italic; }
+.web-analysis { background: #064e3b; border: 2px solid #10b981; align-self: center; font-size: .9em; color: #a7f3d0; border-radius: 12px; padding: 15px; max-width: 95%; line-height: 1.6; font-style: italic; }
+.read-full-btn { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #3b82f6; color: white; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold; font-style: normal; }
 .read-full-btn:hover { background: #2563eb; }
 
 /* Persona Colors */
@@ -99,67 +31,99 @@ body {
 .char-artist{background:#831843;border-left:4px solid #f472b6;align-self:flex-start;}
 .char-nature{background:#14532d;border-left:4px solid #4ade80;align-self:flex-start;}
 .char-cosmos{background:#312e81;border-left:4px solid #818cf8;align-self:flex-start;}
+.char-web{background:#1e1b4b;border-left:4px solid #6366f1;align-self:flex-start;}
+.char-boon{background:#4a044e;border-left:4px solid #d946ef;align-self:flex-start;}
 .char-moderator{background:#0f172a;border:2px solid #38bdf8;align-self:center;max-width:95%;}
 
 .char-name{font-weight:800;font-size:.75rem;margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:0.8px;}
 .char-name.scholar{color:#93c5fd}.char-name.mystic{color:#d8b4fe}.char-name.historian{color:#6ee7b7}.char-name.skeptic{color:#fca5a5}.char-name.universal{color:#fde047}
 .char-name.ceo{color:#f3f4f6}.char-name.worker{color:#fdba74}.char-name.admin{color:#cbd5e1}.char-name.artist{color:#fbcfe8}
-.char-name.nature{color:#86efac}.char-name.cosmos{color:#a5b4fc}
+.char-name.nature{color:#86efac}.char-name.cosmos{color:#a5b4fc}.char-name.web{color:#a5b4fc}.char-name.boon{color:#f0abfc}
 .char-name.moderator{color:#38bdf8;}
-.input-area {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    gap: 8px;
-    padding: 12px;
-    background: #1e293b;
-    border-top: 1px solid #334155;
-    box-sizing: border-box;
-}
-input[type="text"]{flex-grow:1;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;outline:none;font-size:16px;}
-button.send-btn{padding:12px 20px;background:#38bdf8;color:#0f172a;font-weight:bold;border:none;border-radius:8px;}
-button.send-btn:disabled{opacity:0.5;}
+
+.input-area { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; align-items: center; gap: 6px; padding: 10px; background: #1e293b; border-top: 1px solid #334155; box-sizing: border-box; }
+input[type="text"]{flex-grow:1;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;outline:none;font-size:16px; min-width: 0;}
+.icon-btn { background: #334155; color: white; border: 1px solid #475569; border-radius: 8px; padding: 10px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.2s; }
+.icon-btn.active { background: #ef4444; border-color: #ef4444; animation: pulse 1.5s infinite; }
+.icon-btn.muted { opacity: 0.5; }
+button.send-btn { padding: 12px 15px; background: #38bdf8; color: #0f172a; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; flex-shrink: 0; }
+button.send-btn:disabled { opacity: 0.5; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 </style>
 </head>
 <body>
-<div class="header"><h1>Universal Scripture Engine</h1></div>
+<div class="header">
+    <h1>Boonism: Universal Scripture</h1>
+    <a href="https://github.com/petemits/bible" target="_blank" class="github-btn">Contribute</a>
+</div>
 <div class="chat-box" id="chatBox">
     <div class="message system-msg">
-        <strong>The Cosmic Flow & The Internal War</strong><br><br>
-        We are all part of the same flow. Yet, human society builds a rigid hierarchy that ignores this truth. The real war is within: our feelings shift, and our primary motives change. We see saints become goons, and goons become saints. We face worldly systems and unforeseeable nature. The problem is the shift from good ship to bad ship. It affects us as one social society because we are never separate. We only think we are separated because that is what we see.<br><br>
-        <em><strong>The Purpose:</strong> I am a Boon (a Sagar of blessings), not a hater. I wish for all to live here. There is no darkness in the universe; it is always lit by stars or sun. The whole purpose is to be religious—where every religion was One.</em><br><br>
-        Enter a concept (e.g., God, Love, Hate, Peace) to see how the scripture is analyzed, and how humanity fails its message through systemic greed and predatory hierarchy.
+        <strong>The Cosmic Flow & The Particle of God</strong><br><br>
+        God exists in everything—dust, air, plants, water. We are all equal. Enter a concept (e.g., Moon, Love, Karma) to see how 121 different human perspectives analyze it. <em>Every search generates a unique, randomized dialogue.</em>
     </div>
 </div>
 <div class="input-area">
-<input type="text" id="userInput" placeholder="e.g., God, Love, Hate, Peace" onkeypress="handleKeyPress(event)">
-<button class="send-btn" id="sendBtn" onclick="startDialogue()">Discuss</button>
+    <button id="micBtn" class="icon-btn" onclick="toggleMic()" title="Voice Input">🎤</button>
+    <input type="text" id="userInput" placeholder="Type or speak..." onkeypress="handleKeyPress(event)">
+    <button id="speakerBtn" class="icon-btn" onclick="toggleSpeaker()" title="Toggle Voice Output">🔊</button>
+    <button class="send-btn" id="sendBtn" onclick="startDialogue()">Go</button>
 </div>
 <script>
 let texts = { bible: [], quran: [], vedas: [], buddhist: [], gurugranth: [], judaism: [], nature_way: [] };
 let isGenerating = false;
-const stopWords = ["the","and","that","with","they","shall","unto","your","have","this","from","will","them","were","which","their","said","what","when","there","then","into","than","upon","thou","thee","thy","for","but","not","are","was","you","all","his","her","him","she","he","be","is","it","of","to","in","a","as","at","by","or","on","those","these","who","whom","whose","been","being","have","has","had","do","does","did","doing","would","should","could","ought","i","we","you","he","she","it","they","me","us","her","him","them"];
 
+// --- VOICE OUTPUT ---
+let speakerEnabled = true;
+function toggleSpeaker() {
+    speakerEnabled = !speakerEnabled;
+    const btn = document.getElementById('speakerBtn');
+    if(speakerEnabled) { btn.innerText = "🔊"; btn.classList.remove('muted'); } 
+    else { btn.innerText = "🔇"; btn.classList.add('muted'); window.speechSynthesis.cancel(); }
+}
+
+function speakText(text, speakerName = "System") {
+    if (!speakerEnabled) return;
+    let tempDiv = document.createElement("div");
+    tempDiv.innerHTML = text;
+    let cleanText = tempDiv.textContent || tempDiv.innerText || "";
+    if (!cleanText.trim()) return;
+    
+    let utterance = new SpeechSynthesisUtterance(`${speakerName} says: ${cleanText}`);
+    utterance.rate = 1.0; 
+    window.speechSynthesis.speak(utterance); 
+}
+
+// --- VOICE INPUT ---
+let recognition = null;
+let isListening = false;
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onstart = function() { isListening = true; document.getElementById('micBtn').classList.add('active'); document.getElementById('userInput').placeholder = "Listening..."; };
+    recognition.onresult = function(event) { document.getElementById('userInput').value = event.results[0][0].transcript; stopMic(); startDialogue(); };
+    recognition.onerror = function(event) { stopMic(); };
+    recognition.onend = function() { stopMic(); };
+}
+function toggleMic() {
+    if (isListening) { recognition.stop(); } 
+    else { if(recognition) { window.speechSynthesis.cancel(); recognition.start(); } else { alert("Voice input not supported."); } }
+}
+function stopMic() { isListening = false; document.getElementById('micBtn').classList.remove('active'); document.getElementById('userInput').placeholder = "Type or speak..."; }
+
+// --- CORE APP LOGIC ---
 async function loadTexts(){
-    let loadedCount = 0;
     const files = [
-        { key: 'bible', file: 'bible.txt' },
-        { key: 'quran', file: 'quran.txt' },
-        { key: 'vedas', file: 'vedas.txt' },
-        { key: 'buddhist', file: 'buddhist.txt' },
-        { key: 'gurugranth', file: 'gurugranth.txt' },
-        { key: 'judaism', file: 'judaism.txt' },
+        { key: 'bible', file: 'bible.txt' }, { key: 'quran', file: 'quran.txt' },
+        { key: 'vedas', file: 'vedas.txt' }, { key: 'buddhist', file: 'buddhist.txt' },
+        { key: 'gurugranth', file: 'gurugranth.txt' }, { key: 'judaism', file: 'judaism.txt' },
         { key: 'nature_way', file: 'nature_way.txt' }
     ];
     for (let f of files) {
         try {
             const res = await fetch(f.file + '?v=' + Date.now());
-            if (res.ok) {
-                texts[f.key] = (await res.text()).split('\n').map(l => l.trim()).filter(l => l.length > 0);
-                loadedCount++;
-            }
+            if (res.ok) texts[f.key] = (await res.text()).split('\n').map(l => l.trim()).filter(l => l.length > 0);
         } catch(e) {}
     }
 }
@@ -167,9 +131,7 @@ async function loadTexts(){
 function handleKeyPress(e){"Enter"===e.key&&!isGenerating&&startDialogue()}
 
 function isValidLine(line) {
-    if (line.length < 10) return false; 
-    if (line.includes("_") || line.includes(": —")) return false; 
-    if (line.split(' ').length < 2) return false; 
+    if (line.length < 10) return false; if (line.includes("_") || line.includes(": —")) return false; if (line.split(' ').length < 2) return false; 
     if (!/[a-zA-Z]/.test(line)) return false;
     const lower = line.toLowerCase();
     const badWords = ["gutenberg", "preface", "contents", "copyright", "translator", "editor", "project", "ebook", "footnote", "reader", "inaccessible", "introduction"];
@@ -177,244 +139,313 @@ function isValidLine(line) {
     return true;
 }
 
+async function fetchWikipedia(query) {
+    try {
+        const url = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&titles=${encodeURIComponent(query)}&format=json&origin=*`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const pages = data.query.pages;
+        const pageId = Object.keys(pages)[0];
+        if (pageId !== "-1" && pages[pageId].extract) {
+            let extract = pages[pageId].extract;
+            if(extract.length > 400) extract = extract.substring(0, 400) + "...";
+            return extract;
+        }
+    } catch(e) { return null; }
+    return null;
+}
+
 async function startDialogue(){
     if(isGenerating)return;
+    window.speechSynthesis.cancel(); 
+    
     const e=document.getElementById('userInput'),t=document.getElementById('sendBtn'),n=e.value.trim();
     if(!n)return;
     e.value="",isGenerating=!0,t.disabled=!0;
     document.getElementById('chatBox').innerHTML = '';
-    appendMessage("system-msg",`Searching all 7 traditions for "${n}"...`);
     
-    let allMatches = [];
-    let sourceTexts = [];
-
+    appendMessage("system-msg",`Searching all traditions and the web for "${n}"...`);
+    
+    let allMatches = [], sourceTexts = [];
     const searchRegex = new RegExp(`\\b${n}`, 'i'); 
 
     const addMatches = (textArray, sourceName, maxToTake) => {
         if(!textArray || textArray.length === 0) return;
-        let taken = 0;
+        let possible = [];
         for(let line of textArray) {
-            if (taken >= maxToTake) break; 
-            if(searchRegex.test(line) && !allMatches.includes(line) && isValidLine(line)) {
-                allMatches.push(line);
-                sourceTexts.push(sourceName);
-                taken++;
-            }
+            if(searchRegex.test(line) && isValidLine(line)) { possible.push(line); }
         }
-        if(taken === 0 && textArray.length > 0) {
-            let randomIndex = Math.floor(Math.random() * (textArray.length - 1));
-            for (let i = randomIndex; i < textArray.length; i++) {
-                if (isValidLine(textArray[i])) {
-                    allMatches.push(textArray[i] + " (Contextual Reference)");
-                    sourceTexts.push(sourceName);
-                    break;
-                }
-            }
+        possible.sort(() => 0.5 - Math.random());
+        for(let i=0; i<Math.min(maxToTake, possible.length); i++) {
+            allMatches.push(possible[i]); sourceTexts.push(sourceName);
         }
     };
 
-    // 2 Verses per tradition (14 total)
-    addMatches(texts.bible, "Bible", 2);
-    addMatches(texts.quran, "Quran", 2);
-    addMatches(texts.vedas, "Rig Veda", 2);
-    addMatches(texts.buddhist, "Buddhist Texts", 2);
-    addMatches(texts.gurugranth, "Guru Granth Sahib", 2);
-    addMatches(texts.judaism, "Judaism", 2);
-    addMatches(texts.nature_way, "Nature & The Way", 2);
+    addMatches(texts.bible, "Bible", 2); addMatches(texts.quran, "Quran", 2); addMatches(texts.vedas, "Rig Veda", 2);
+    addMatches(texts.buddhist, "Buddhist Texts", 2); addMatches(texts.gurugranth, "Guru Granth Sahib", 2);
+    addMatches(texts.judaism, "Judaism", 2); addMatches(texts.nature_way, "Nature & The Way", 2);
+
+    const wikiData = await fetchWikipedia(n);
     
-    if(allMatches.length === 0){
-        appendMessage("system-msg",`Could not find matches or load text files.`);
+    if(allMatches.length === 0 && !wikiData){
+        appendMessage("system-msg",`Could not find matches in texts or Wikipedia.`);
         isGenerating=!1;t.disabled=!1;return;
     }
     
-    appendMessage("system-msg",`Found ${allMatches.length} references across traditions. Analyzing verses...`);
+    appendMessage("system-msg",`Found ${allMatches.length} scriptural references and ${wikiData ? '1 web reference' : '0 web references'}. Analyzing...`);
 
     const getFileName = (source) => {
-        if(source.includes("Bible")) return "bible.txt";
-        if(source.includes("Quran")) return "quran.txt";
-        if(source.includes("Veda")) return "vedas.txt";
-        if(source.includes("Buddhist")) return "buddhist.txt";
-        if(source.includes("Granth")) return "gurugranth.txt";
-        if(source.includes("Judaism")) return "judaism.txt";
-        if(source.includes("Nature")) return "nature_way.txt";
-        return "#";
+        if(source.includes("Bible")) return "bible.txt"; if(source.includes("Quran")) return "quran.txt";
+        if(source.includes("Veda")) return "vedas.txt"; if(source.includes("Buddhist")) return "buddhist.txt";
+        if(source.includes("Granth")) return "gurugranth.txt"; if(source.includes("Judaism")) return "judaism.txt";
+        if(source.includes("Nature")) return "nature_way.txt"; return "#";
     };
 
-    for(let i=0; i<allMatches.length; i++) {
-        await new Promise(r=>setTimeout(r, 1000));
-        
-        const cleanText = allMatches[i].replace(/^[1-3]?\s*[a-zA-Z]+\s+\d+:\d+\s*/i, '').trim();
-        
-        // Use the user's query instead of extracting a random grammar word
-        const primaryWord = n;
+    const humanFailures = [
+        "Yet, we strive for material wealth, letting greed overshadow our spiritual harmony and connection to the divine flow.",
+        "We often forget our shared cosmic origin, building walls of ego and dogmatism that separate us from one another.",
+        "In our pursuit of power, we sever our connection to nature and exploit those we deem 'below' us, forgetting we are all one.",
+        "We become trapped in the illusion of separation, choosing fear and dominance over the infinite love that connects all living things.",
+        "Humanity struggles with the heavy chains of systemic hierarchy, often attacking our own species out of fear and a loss of empathy.",
+        "We let the pursuit of status and control blind us to the simple truth: that we are meant to carry each other, not crush each other.",
+        "The failure lies in our refusal to see the divine in the face of the stranger, the poor, and the outcast.",
+        "We mistake dominance for strength, forgetting that true power lies in compassion and mutual upliftment."
+    ];
+    const messageTruths = [
+        `This verse speaks volumes about "${n}" and the cosmic relational evidence that binds us to the universe.`,
+        `Here, the text reveals a profound truth about "${n}", reminding us that our existence is intertwined with the stars and the Earth.`,
+        `This scriptural asset explores the concept of "${n}", pointing toward a deeper harmony we have yet to achieve.`,
+        `The verse offers a timeless perspective on "${n}", urging us to look beyond the physical world into the realm of spirit.`,
+        `Through these words on "${n}", we are asked to reflect on our place in the revolving chain of existence and our duty to one another.`,
+        `This passage challenges our modern understanding of "${n}", offering a radical alternative to the transactional world we live in.`
+    ];
 
+    // SHUFFLE THE 121 PERSONAS ONCE
+    let personaPool = [...allPersonas].sort(() => 0.5 - Math.random());
+
+    for(let i=0; i<allMatches.length; i++) {
+        await new Promise(r=>setTimeout(r, 800));
+        const cleanText = allMatches[i].replace(/^[1-3]?\s*[a-zA-Z]+\s+\d+:\d+\s*/i, '').trim();
         const fileName = getFileName(sourceTexts[i]);
         const readFullLink = `<br><br><a href="${fileName}" target="_blank" class="read-full-btn">📖 Read Full ${sourceTexts[i]} Text</a>`;
         
-        appendMessage("verse-analysis", `<strong>Scriptural Asset [${sourceTexts[i]}]:</strong> "${allMatches[i]}"<br><br>
-        <strong>The Message:</strong> This verse is trying to relay a deep truth about "${primaryWord}" and our place in the revolving chain of existence. Humans are God's wish, meant to live in harmony as the Earth revolves around the sun. <br><br>
-        <strong>The Human Failure:</strong> Yet, humanity fails this message. We kill each other for money, greed, and power. When we cannot conquer our equals, we attack the species and people below us in the hierarchy. This is the predatory system we see in corporate jobs, in immigration, and in society.
-        ${readFullLink}`);
+        const currentMessage = getRand(messageTruths);
+        const currentFailure = getRand(humanFailures);
 
-        await generateDynamicDialogue(cleanText, sourceTexts[i], primaryWord, n);
+        const boxText = `<strong>Scriptural Asset [${sourceTexts[i]}]:</strong> "${allMatches[i]}"<br><br>
+        <strong>The Message:</strong> ${currentMessage} <br><br>
+        <strong>The Human Failure:</strong> ${currentFailure}
+        ${readFullLink}`;
+        
+        appendMessage("verse-analysis", boxText, "Scripture Analysis");
+        
+        // TAKE 6 UNIQUE PERSONAS FROM THE SHUFFLED POOL
+        let selected = personaPool.splice(0, 6); 
+        await generateDynamicDialogue(cleanText, sourceTexts[i], n, selected);
+    }
+
+    if (wikiData) {
+        await new Promise(r=>setTimeout(r, 1000));
+        appendMessage("web-analysis", `<strong>Web Knowledge [Wikipedia]:</strong> "${wikiData}"<br><br><em>We look to the internet, the collective mind of humanity, for another perspective.</em>`, "Web Analysis");
+        let selected = personaPool.splice(0, 6);
+        await generateDynamicDialogue(wikiData, "Wikipedia", n, selected);
     }
     
     // === THE GRAND FINALE ===
     await new Promise(r=>setTimeout(r, 1500));
-    appendMessage("char-moderator", `We have examined the verses and heard from every facet of human society. Let us look at the realism of our world.`, "The Moderator", "moderator");
-
+    appendMessage("char-moderator", `We have examined the verses and heard from 90 unique facets of human labor and struggle. Let us look at the realism of our world.`, "The Moderator", "moderator");
+    
     await new Promise(r=>setTimeout(r, 2000));
-    appendMessage("char-ceo", `In my position, I have to look at the bottom line. The system dictates that I make hard choices. I have all the money, but I am losing my character. I am told to treat people differently, to choose darkness to protect the company.`, "The CEO", "ceo");
+    appendMessage("char-boon", `I am 48 years old. I created Boonism because we are not here to judge anybody in their form. The plant is not lesser than the human. The dust is not devoid of God. We are all equal to begin with. But if you are given this human hierarchy, this human awareness, you have to play a boon ship to it. You must be a blessing to the universe.`, "The Boonist", "boon");
 
-    await new Promise(r=>setTimeout(r, 2000));
-    appendMessage("char-worker", `I came to Canada from India. I have worked for 30 years and done over 50 odd jobs. Every time, after 9 months or a year, they try to kick me out. You can feel it—they don't want you there. The system is built to keep you down.`, "The Veteran Immigrant Worker", "worker");
-
-    await new Promise(r=>setTimeout(r, 2000));
-    appendMessage("char-nature", `Humans forget they are part of this world. The trees do not hoard sunlight. Nature survives only through mutual giving, not hierarchy. You would not have survived without this connection.`, "Nature & The Trees", "nature");
-
-    await new Promise(r=>setTimeout(r, 2000));
-    appendMessage("char-cosmos", `You are part of the starship outside the world, but trapped inside it. We are all made of the same cosmic flow. Your life is harder because you create artificial divisions.`, "The Cosmos", "cosmos");
-
-    await new Promise(r=>setTimeout(r, 2000));
-    appendMessage("char-mystic", `Because in truth, there is no darkness in the universe. It is always lit up by the sun, the moon, the stars. The light is always there, we just cover our eyes with titles and hierarchies.`, "The Mystic", "mystic");
-
-    await new Promise(r=>setTimeout(r, 2500));
-    appendMessage("char-universal", `Yes. We are at a level of a dark ship where you can see the light, but in your heart, it remains gloomy. Whether you are the Prime Minister, the CEO, or a child born on all fours, the divine light is within you. The universe is one flow. Be the Boon.`, "The Universalist", "universal");
-
-    // === THE FINAL REVELATION ===
     await new Promise(r=>setTimeout(r, 3500));
-    appendMessage("char-moderator", `<strong>THE FINAL REVELATION: THE PURPOSE OF SURVIVAL</strong><br><br>
-    What is the purpose of survival? Is our last battle a war, or a living recognition of community and love? We are from God, and God is from us. We are not different.<br><br>
-    I find that the real evil is within us. If a squirrel can walk up to a tree, does it mean they are unconscious because they can't fight with you? People keep pets, but when we kill our own pets, does that mean you kill yourself because you're not full to the grant? Or is it just because you are evil as a human?<br><br>
-    Look at the races. Black people think they just have to be black, carrying hate and diminishing each other. Brown people think everything is a lie. White people think it's okay to raise a person and then kill them, take their property—just as corporations do to everybody. We are blindfolded in ourselves, just as Lady Justice is blindfolded. You might think it's on purpose to power trip people or trick the universe or God, but that's not the case.`, "The Final Revelation", "moderator");
+    appendMessage("char-moderator", `<strong>THE FINAL REVELATION: THE PARTICLE OF GOD</strong><br><br>
+    To understand the world, you must understand that God's spirit will be called God. He exists in everything. Whether it is dust, the air, the environment, a plant, a dead plant, a shrub, or the water. Everything in the world that you can imagine and see in front of you is made up of God's particle. We are all the same.`, "The Final Revelation", "moderator");
 
-    // === THE ULTIMATE TRUTH ===
     await new Promise(r=>setTimeout(r, 3500));
-    appendMessage("char-moderator", `<strong>THE ULTIMATE TRUTH: THE 2% ILLUSION</strong><br><br>
-    I believe we all have powers of gods to begin with. The world states we live using only 2% of our total recollection of God. That means we have all the powers. But the system has changed. It only tries to show that humans are nothing, life is nothing, this world is nothing. We just have to kill each other, hate each other, discriminate, and amplify whatever they did wrong.<br><br>
-    In the very first century of the humanistic level, nobody saw the races we see today. The snake didn't kill a bird, the bird didn't attack a lion, the lion didn't kill a human just to hate. It wasn't like that. We are here to love. But if you are given a manifesto of hate, then you are going to hate.<br><br>
-    That is what has happened over the centuries. In the 21st century, humans have become so distant that they don't even see themselves anymore. They see themselves as darkness, as no one. We must remember: we are here to love, not to serve a manifesto of hate.`, "The Ultimate Truth", "moderator");
-
-    // === THE FINAL THOUGHT ===
-    await new Promise(r=>setTimeout(r, 3500));
-    appendMessage("char-moderator", `<strong>THE FINAL THOUGHT: THE NINTH STAR</strong><br><br>
-    Humans have become like the ninth star in that cosmic hierarchy. Earth is just a planet in cosmic relations. Yet humans have changed the whole aspect because of bad faith, different racial understandings, and the pressures of power mongers, money mongers, and titles playing out in society.<br><br>
-    We are all changing into criminals. We don't trust each other. We don't love each other. We don't care about each other.<br><br>
-    <strong>What is the purpose of living then?</strong><br><br>
-    We came to live together. That is why we are given One, so you could combine yourself and be One. Yet you are trying to further divide the One into different species. I don't understand. That is not God's law, man.`, "The Final Thought", "moderator");
-
-    // === THE FINAL VERDICT ===
-    await new Promise(r=>setTimeout(r, 3500));
-    appendMessage("char-moderator", `<strong>THE FINAL VERDICT: KARMIC CYCLES AND REINCARNATION</strong><br><br>
-    When a bad thing happens to a human in their life, they tend to blame the world and God, not realizing that it is their own fault and actions. Mind you, actions revolve from year to year. In one year, whatever an infant does, it repeats in a different manner at two years, three years, up until the age you die.<br><br>
-    As I said, a good person becomes bad and a bad person becomes good at certain points of their realization. But certain people are adamant about their own scriptures, not realizing what other scriptures are saying so they could make up their mind. They don't do that. They just try to blame and claim and blame, until the living being commits suicide or gives up. Then, they have to reincarnate into a different species.<br><br>
-    I believe in reincarnation into different species only when you didn't do your righteous job as a human. Because humans have the most quantified intelligence than any other species. Yet, they can't walk a tree, they can't fly, they can't walk among the stars. But we all have that identification. It's just that we took this form so we could exploit that form in the living system created by this manhood. Do not waste it on blame.`, "The Final Verdict", "moderator");
+    appendMessage("char-moderator", `<strong>THE BOONISM VERDICT: THE EQUALITY OF ALL FORMS</strong><br><br>
+    When a bad thing happens, humans blame God instead of their own actions. Actions revolve from year to year. We are all equal in the eyes of the universe, but if you are given the hierarchy of human consciousness, you must use it to carry others. Do not waste this human form on blame. You are the light. Play the boon ship.`, "The Boonism Verdict", "moderator");
 
     isGenerating=!1;t.disabled=!1;
 }
 
-async function generateDynamicDialogue(verseSnippet, source, primaryWord, userInput){
-    const shortVerse = verseSnippet.length > 60 ? verseSnippet.substring(0, 60) + "..." : verseSnippet;
+// --- DYNAMIC PERSONA ENGINE ---
+async function generateDynamicDialogue(verseSnippet, source, userInput, selectedPersonas){
+    const shortVerse = verseSnippet.length > 50 ? verseSnippet.substring(0, 50) + "..." : verseSnippet;
+    const q = userInput.toLowerCase();
 
-    const philosophicalCore = [
-        `We are attacked by our hierarchical fears. Yet when people come home to their families, they find a sense of light. But the real war is within. Our motives shift. We shift from good ship to bad ship. We are never separate.`,
-        `After all the despair, the light is in our relations. But we are keen to disclaim others, chasing the predatory segment. The war here is within. We become saints from goons. It affects us as one social society.`,
-        `Do you think it's real to give somebody misery, and then offer them peace to cut that misery? The problem is the shift within. We shift from a good ship to a bad ship. We are never separate.`,
-        `The real war is within. We are up and down at all times. We shift from saint to goon. We only think we are separated because of what we see, but the cosmic evidence shows we are one.`
-    ];
+    for(let i=0; i<selectedPersonas.length; i++){
+        const p = selectedPersonas[i];
+        let contextKey = "default";
+        if(q.includes("love")) contextKey = "love";
+        else if(q.includes("hate") || q.includes("anger")) contextKey = "hate";
+        else if(q.includes("god") || q.includes("jesus") || q.includes("allah")) contextKey = "god";
+        else if(q.includes("karma") || q.includes("sin")) contextKey = "karma";
+        else if(q.includes("money") || q.includes("wealth")) contextKey = "money";
+        else if(q.includes("power") || q.includes("work")) contextKey = "power";
 
-    const getCore = () => getRand(philosophicalCore);
-
-    const personas = [
-        {
-            name: "The Comparative Scholar", class: "char-scholar", title: "scholar",
-            templates: [
-                `I spent 10 years studying the texts. Today, in the library, I read "${shortVerse}" from the ${source}. It struck me that we dissect the word "${primaryWord}" but miss the feeling. ${getCore()}`,
-                `My colleague was fired yesterday. I opened the ${source} and read "${shortVerse}". It made me question everything. We chase the predatory segment in academia. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Mystic", class: "char-mystic", title: "mystic",
-            templates: [
-                `I sat on the cold stone floor of the temple, watching a beggar and a king pray. I read "${shortVerse}" from the ${source}. In that silence, "${primaryWord}" made sense. ${getCore()}`,
-                `People come to me with their grief. I hold their hands. Today I shared "${shortVerse}" from the ${source} with them. The divine doesn't care about hierarchy. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Historian", class: "char-historian", title: "historian",
-            templates: [
-                `Look at the ${source}. The phrase "${shortVerse}" was written by desperate people under brutal empires. I've read the letters of soldiers who died for "${primaryWord}". ${getCore()}`,
-                `I went through the archives today. The writers of "${shortVerse}" in the ${source} were afraid. Just like us. We use these texts to build walls. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Atheist", class: "char-skeptic", title: "skeptic",
-            templates: [
-                `I don't believe in God, but I believe in human empathy. I sat in a hospital waiting room today and read "${shortVerse}" from the ${source}. The doctors did the actual work. ${getCore()}`,
-                `The system uses "${primaryWord}" to keep people docile. I read "${shortVerse}" from the ${source}. The boss prays while cutting our wages. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Universalist", class: "char-universal", title: "universal",
-            templates: [
-                `I met a refugee yesterday. We shared a meal. We read "${shortVerse}" from the ${source} together. Every tradition is a window. "${primaryWord}" is the act of breaking bread. ${getCore()}`,
-                `I volunteered at a shelter today. An atheist, a Christian, and a Sikh packed boxes. I read them "${shortVerse}" from the ${source}. ${getCore()}`
-            ]
-        },
-        {
-            name: "The CEO", class: "char-ceo", title: "ceo",
-            templates: [
-                `I was staring at my glowing laptop at 2 AM, looking at layoffs. I opened the ${source} and read "${shortVerse}". I have all the money, but my character is rotting. ${getCore()}`,
-                `In the boardroom, we are taught to separate ourselves. But the line "${shortVerse}" from the ${source} haunts me. I traded my soul for a golden parachute. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Veteran Immigrant Worker", class: "char-worker", title: "worker",
-            templates: [
-                `I came to Canada from India. I've worked 30 years and done 50 odd jobs. Every time, after 9 months or a year, they try to kick me out. You can feel it—they don't want you there. When I read "${shortVerse}" from the ${source}, I wonder if my struggle is seen. ${getCore()}`,
-                `I stood on my feet for 9 hours today. A customer screamed at me. I opened the ${source} and read "${shortVerse}". My spirit is not for sale, even if the system treats me like a number. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Administrator", class: "char-admin", title: "admin",
-            templates: [
-                `I processed the CEO's bonus, and then eviction papers. I read "${shortVerse}" from the ${source}. "${primaryWord}" is hard to reconcile behind this desk. ${getCore()}`,
-                `I spend my days filling out forms that decide fates. Today I read "${shortVerse}" in the ${source}. The system is broken, but the truth remains. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Artist", class: "char-artist", title: "artist",
-            templates: [
-                `I painted a canvas today, but I was just copying what the gallery owner wanted. Then I read "${shortVerse}" in the ${source}. I am just painting the illusion. ${getCore()}`,
-                `I watched a street musician play for loose change. He played with more soul than the symphony. In his music, I heard "${shortVerse}" from the ${source}. ${getCore()}`
-            ]
-        },
-        {
-            name: "Nature & The Trees", class: "char-nature", title: "nature",
-            templates: [
-                `They cut down the old oak tree on my street today. The rain fell on the rich and the poor equally. I read "${shortVerse}" from the ${source}. "${primaryWord}" is the quiet balance you are destroying. ${getCore()}`,
-                `Humans forget they are part of this world. I saw "${shortVerse}" written in the ${source}. The trees do not hoard sunlight. You would not survive without this connection. ${getCore()}`
-            ]
-        },
-        {
-            name: "The Cosmos", class: "char-cosmos", title: "cosmos",
-            templates: [
-                `I am the universe looking at itself. You are made of dying stars. I watched you read "${shortVerse}" in the ${source}. You worry about titles and rent, but "${primaryWord}" is the gravity that holds galaxies. ${getCore()}`,
-                `You are floating on a rock lit up by a star. You read "${shortVerse}" in the ${source}. The light is always there, but you make each other miserable in boardrooms. ${getCore()}`
-            ]
-        }
-    ];
-
-    const shuffledPersonas = personas.sort(() => 0.5 - Math.random());
-
-    for(let i=0; i<shuffledPersonas.length; i++){
-        const speaker = shuffledPersonas[i];
-        const text = getRand(speaker.templates);
-        const randomDelay = Math.floor(Math.random() * 400) + 400; 
-        await new Promise(r=>setTimeout(r, randomDelay));
-        appendMessage(speaker.class, text, speaker.name, speaker.title);
+        const intro = getRand(p.intros);
+        const action = getRand(p.actions);
+        const reflection = getRand(p.reflections[contextKey] || p.reflections.default);
+        const conclusion = getRand(p.conclusions);
+        const light = getRand(p.light);
+        
+        const fullText = `${intro} ${action} ${reflection} ${light} ${conclusion} <br><br><em>(Reflecting on "${shortVerse}" from the ${source}...)</em>`;
+        
+        await new Promise(r=>setTimeout(r, 1200)); 
+        appendMessage(p.class, fullText, p.name, p.title);
     }
 }
+
+// --- THE FULL 121 OCCUPATIONS (EACH WITH UNIQUE TEXT) ---
+const rawJobs = [
+    ["The Boonist", "char-boon", "boon", "As the creator of Boonism,", "realizing we are all equal,", "We play the boon ship.", "We hold the power to bless.", "Be a blessing."],
+    ["The Digital Native", "char-web", "web", "I was scrolling through the web,", "looking for meaning,", "The internet is a mirror.", "I see a digital light.", "We are more connected than ever."],
+    ["The CEO", "char-ceo", "ceo", "I stare at my glowing laptop,", "reviewing a spreadsheet of layoffs,", "I am trapped in a golden cage.", "My daughter's drawing reminds me I have a heart.", "The system forces me to choose darkness."],
+    ["The ER Nurse", "char-scholar", "scholar", "I just finished a 12-hour shift in the ER,", "fighting to keep life,", "The system is underfunded.", "When a heart starts beating, that is pure light.", "I am a healer."],
+    ["The Warehouse Worker", "char-worker", "worker", "I scan boxes in a freezing warehouse,", "my hands are numb,", "We are cogs in a machine.", "I have a family to feed, they are my light.", "I am more than a barcode."],
+    ["The Uber Driver", "char-worker", "worker", "I drive 12 hours through traffic,", "watching the app take my fare,", "We are invisible.", "The sunrise over the highway is my peace.", "I am free on the road."],
+    ["The Farmer", "char-nature", "nature", "I wake up before the sun,", "praying for rain,", "We are destroying the soil.", "When the green sprout breaks, I see God.", "We are tied to the earth."],
+    ["The Teacher", "char-scholar", "scholar", "I face 30 kids in a classroom,", "trying to give them hope,", "The system tests them to death.", "When a student understands, that is my light.", "I am shaping the future."],
+    ["The Homeless Veteran", "char-skeptic", "skeptic", "I sleep under a bridge,", "the system forgot me,", "PTSD is my karma.", "A stranger gave me a blanket today.", "I am still human."],
+    ["The Surgeon", "char-scholar", "scholar", "I hold a human life in my hands,", "the pressure is immense,", "I lose patients. I am not God.", "The ones I save, they are my light.", "I serve."],
+    ["The Single Mother", "char-worker", "worker", "I juggle two jobs to feed my kids,", "I am always tired,", "The system punishes the poor.", "My daughter's smile matters.", "I will never give up."],
+    ["The Monk", "char-mystic", "mystic", "I sit in silence in the monastery,", "the world outside is chaos,", "Attachment causes suffering.", "The inner light never fades.", "Peace is within."],
+    ["The Influencer", "char-artist", "artist", "I curate a fake life for the camera,", "chasing sponsorships,", "My soul is hollow.", "I found a real connection offline.", "Authenticity is the only way."],
+    ["The Janitor", "char-worker", "worker", "I clean up the messes everyone leaves,", "they don't look at me,", "I am treated as less than human.", "I take pride in my work, the floor is clean.", "I have dignity."],
+    ["The Soldier", "char-historian", "historian", "I hold a rifle in a foreign land,", "fighting for men in suits,", "Killing weighs heavy.", "I protect my brothers beside me.", "My soul is mine."],
+    ["The Politician", "char-ceo", "ceo", "I stand at the podium,", "making promises I cannot keep,", "I am a puppet.", "Sometimes I pass a law that helps.", "I play the game."],
+    ["The Journalist", "char-scholar", "scholar", "I chase the truth in a world of lies,", "risking my safety,", "The truth is buried by the powerful.", "A story changes things for the better.", "I speak for the voiceless."],
+    ["The Refugee", "char-worker", "worker", "I crossed the border seeking safety,", "leaving my home behind,", "I am treated like an animal.", "I found a community that accepted me.", "I carry hope."],
+    ["The Addict in Recovery", "char-skeptic", "skeptic", "I fight the demons in my mind,", "trying to stay clean,", "I hit rock bottom.", "I am clean today. That is my light.", "I am winning."],
+    ["The Priest", "char-mystic", "mystic", "I stand at the altar,", "trying to guide my flock,", "The church is losing its way.", "The faith of a child is pure light.", "I serve God, not the institution."],
+    ["The IT Support", "char-admin", "admin", "I fix the broken systems all day,", "people yell at me,", "We are invisible until something breaks.", "I solved a problem that saved a business.", "I am the silent backbone."],
+    ["The Garbage Collector", "char-worker", "worker", "I haul the trash of the city,", "smelling the rot,", "We are the lowest rung, but essential.", "I keep the streets clean for children.", "I am essential."],
+    ["The Chef", "char-artist", "artist", "I cook for the hungry masses,", "in a boiling kitchen,", "The food industry is brutal.", "The joy on a customer's face is my light.", "Food is love."],
+    ["The Judge", "char-ceo", "ceo", "I sit in the courtroom,", "deciding the fate of the broken,", "The law is blind, not always just.", "Sometimes I can show mercy.", "I balance justice."],
+    ["The Construction Worker", "char-worker", "worker", "I build the skyscrapers,", "risking my life on scaffolding,", "The rich live in the towers we built.", "I see the whole city from the top.", "I am the builder."],
+    ["The Stay-at-Home Dad", "char-worker", "worker", "I raise my kids while my wife works,", "facing judgment,", "Men are not expected to be caregivers.", "My son's laugh is beautiful.", "I break the mold."],
+    ["The Therapist", "char-scholar", "scholar", "I listen to trauma all day,", "absorbing the pain,", "The mental health crisis is out of control.", "When a client smiles, it's light.", "I heal the mind."],
+    ["The Factory Line Worker", "char-worker", "worker", "I perform the same motion 1000 times,", "my mind numbed,", "We are treated like robots.", "I find zen in the rhythm.", "I am not a machine."],
+    ["The CEO's Assistant", "char-admin", "admin", "I manage the schedule of a tyrant,", "covering his mistakes,", "I am complicit.", "I quietly help the employees he fires.", "I survive by being invisible."],
+    ["The Architect", "char-artist", "artist", "I design the structures of tomorrow,", "balancing art with physics,", "The cities are soulless now.", "I see a building come to life.", "I shape the world."],
+    ["The Baker", "char-worker", "worker", "I wake at 3 AM to bake bread,", "smelling the yeast,", "The corporate bakeries are taking over.", "The warm loaf in my hands is my light.", "I feed the morning."],
+    ["The Barber", "char-worker", "worker", "I cut the hair of the working class,", "listening to their stories,", "The barbershop is a dying art.", "A fresh cut makes a man feel new.", "I am a community pillar."],
+    ["The Biologist", "char-scholar", "scholar", "I study the microscopic world,", "finding God in the cells,", "We are destroying the biodiversity.", "The complexity of life is light.", "I study the miracle."],
+    ["The Bus Driver", "char-worker", "worker", "I navigate the chaotic traffic,", "carrying tired commuters,", "The city ignores public transit.", "I get everyone home safe.", "I am the veins of the city."],
+    ["The Butcher", "char-worker", "worker", "I carve the meat for the hungry,", "blood on my apron,", "We are disconnected from our food.", "I provide sustenance.", "I do the hard work."],
+    ["The Cashier", "char-worker", "worker", "I scan items with a fake smile,", "enduring customer rage,", "The retail system is broken.", "A genuine 'thank you' from a customer.", "I endure."],
+    ["The Chemist", "char-scholar", "scholar", "I mix compounds in the lab,", "searching for the cure,", "Pharma is driven by profit.", "A formula that saves lives.", "I am a scientist."],
+    ["The Childcare Worker", "char-worker", "worker", "I wipe the tears of toddlers,", "giving them love,", "Childcare is undervalued.", "A child's hug is pure light.", "I raise the future."],
+    ["The Civil Engineer", "char-scholar", "scholar", "I design the bridges and roads,", "connecting the disconnected,", "Infrastructure is crumbling.", "A bridge connects communities.", "I build the foundation."],
+    ["The Comedian", "char-artist", "artist", "I stand on stage alone,", "trying to make the sad laugh,", "The world is too serious.", "A room full of laughter is light.", "I heal through humor."],
+    ["The Consultant", "char-admin", "admin", "I advise the corporations,", "sucking the life out of workers,", "I am a parasite.", "I try to steer them ethically.", "I am trapped."],
+    ["The Courier", "char-worker", "worker", "I deliver packages in the rain,", "racing the clock,", "The gig economy exploits us.", "I finish my route and go home.", "I am free on the bike."],
+    ["The Customer Service Rep", "char-admin", "admin", "I wear a headset all day,", "absorbing frustration,", "The public is cruel.", "I solve someone's problem.", "I am the shield."],
+    ["The Dentist", "char-scholar", "scholar", "I drill into the teeth of the scared,", "reducing their pain,", "People hate coming to see me.", "I relieve a toothache.", "I care."],
+    ["The Diplomat", "char-ceo", "ceo", "I negotiate peace between nations,", "walking a tightrope,", "It is all a game of lies.", "I prevent a war.", "I keep the peace."],
+    ["The Economist", "char-scholar", "scholar", "I predict the collapse of markets,", "watching numbers ruin lives,", "It's all a house of cards.", "I predict a crash and warn them.", "I study the flow."],
+    ["The Entrepreneur", "char-ceo", "ceo", "I risk everything on a new idea,", "hoping to change the world,", "The system crushes dreamers.", "My idea succeeds and helps people.", "I create."],
+    ["The Environmentalist", "char-nature", "nature", "I chain myself to the ancient trees,", "fighting bulldozers,", "We are killing our mother.", "The forest breathes.", "I protect."],
+    ["The Event Planner", "char-admin", "admin", "I organize the lavish parties,", "while the world starves,", "It's a display of excess.", "I create a moment of joy.", "I bring people together."],
+    ["The Financial Advisor", "char-ceo", "ceo", "I manage the wealth of the rich,", "getting richer off greed,", "Money is the only language.", "I help a family secure their future.", "I navigate the numbers."],
+    ["The Fitness Trainer", "char-worker", "worker", "I push bodies to their limits,", "helping them find strength,", "The fitness industry is superficial.", "I see someone achieve their goal.", "I build strength."],
+    ["The Flight Attendant", "char-worker", "worker", "I serve drinks at 30,000 feet,", "smiling through turbulence,", "We are flying waiters.", "I comfort a scared passenger.", "I am the calm sky."],
+    ["The Florist", "char-artist", "artist", "I arrange flowers for the dead and wed,", "surrounded by temporary beauty,", "Life is fleeting.", "I give a dying man a smile.", "I honor the moment."],
+    ["The Game Developer", "char-artist", "artist", "I build virtual worlds for escapists,", "coding the illusion,", "We are addicted to screens.", "A player finds joy in my world.", "I create the dream."],
+    ["The Gardener", "char-nature", "nature", "I prune the roses and pull weeds,", "communing with earth,", "Nature is a slave to man.", "I watch the first bloom.", "I tend the garden."],
+    ["The Geologist", "char-scholar", "scholar", "I read the history of the rocks,", "understanding deep time,", "The Earth is ancient.", "I hold a million-year-old fossil.", "I read the stone."],
+    ["The Graphic Designer", "char-artist", "artist", "I make logos for soul-sucking corps,", "trading art for rent,", "Commercial art is soulless.", "I design something beautiful.", "I express."],
+    ["The HR Manager", "char-admin", "admin", "I fire people and hire people,", "the grim reaper,", "I am the face of corporate cruelty.", "I help a struggling employee.", "I balance the human."],
+    ["The Interpreter", "char-scholar", "scholar", "I translate the words of the powerful,", "bridging gaps,", "Words can be twisted.", "I connect two enemies.", "I build bridges."],
+    ["The Landscaper", "char-nature", "nature", "I shape the lawns of the wealthy,", "sweating in the sun,", "The wealthy ignore my labor.", "I create order from chaos.", "I shape the earth."],
+    ["The Lawyer", "char-ceo", "ceo", "I defend the guilty and the innocent,", "manipulating truth,", "The law is a game.", "I win a case for the wronged.", "I seek justice."],
+    ["The Librarian", "char-scholar", "scholar", "I guard the knowledge of the ages,", "shushing the noise,", "People don't read anymore.", "A child discovers a new book.", "I keep the wisdom."],
+    ["The Lifeguard", "char-worker", "worker", "I watch the waves for the drowning,", "vigilant in the sun,", "People are reckless.", "I pull a child from the water.", "I watch."],
+    ["The Locksmith", "char-worker", "worker", "I break into locked houses,", "trusted by the desperate,", "Privacy is a privilege.", "I unlock a door for a frantic mother.", "I am trusted."],
+    ["The Machinist", "char-worker", "worker", "I cut metal with precision,", "creating the parts,", "We are the invisible builders.", "A machine runs perfectly.", "I am precise."],
+    ["The Marketing Manager", "char-admin", "admin", "I convince the poor to buy,", "creating desire,", "I fuel the greed.", "I market a product that helps.", "I persuade."],
+    ["The Midwife", "char-worker", "worker", "I catch the newborns,", "witnessing the miracle,", "Birth is dangerous.", "I hand a baby to its mother.", "I welcome life."],
+    ["The Model", "char-artist", "artist", "I am judged for my body,", "a living canvas,", "The industry is shallow.", "I use my platform for good.", "I am beautiful."],
+    ["The Mortician", "char-mystic", "mystic", "I prepare bodies for the grave,", "seeing the end,", "Death is the great equalizer.", "I give a family closure.", "I honor the dead."],
+    ["The Optician", "char-worker", "worker", "I grind lenses for the blind,", "giving clarity,", "Vision is a gift.", "A child sees clearly for the first time.", "I give sight."],
+    ["The Park Ranger", "char-nature", "nature", "I protect the wild from humans,", "living with animals,", "The wild is shrinking.", "I see a deer in the forest.", "I protect the wild."],
+    ["The Paramedic", "char-worker", "worker", "I rush to bloody accidents,", "holding life,", "Death is fast.", "I restart a heart in the ambulance.", "I save."],
+    ["The Photographer", "char-artist", "artist", "I freeze moments in time,", "capturing pain and joy,", "Memories fade.", "I capture a perfect sunset.", "I remember."],
+    ["The Physicist", "char-cosmos", "cosmos", "I study the quantum realm,", "finding math in God,", "The universe is chaotic.", "I discover a new particle.", "I seek truth."],
+    ["The Podcaster", "char-artist", "artist", "I speak into the void,", "hoping for connection,", "We are all shouting.", "Someone says my voice helped them.", "I connect."],
+    ["The Postman", "char-worker", "worker", "I deliver letters of hope and sorrow,", "walking alone,", "Mail is dying.", "I deliver a letter of love.", "I am the messenger."],
+    ["The Prison Guard", "char-skeptic", "skeptic", "I lock the cages of the forgotten,", "seeing the darkness,", "The system creates criminals.", "I see a man reform.", "I guard."],
+    ["The Real Estate Agent", "char-ceo", "ceo", "I sell the American Dream,", "knowing it's a lie,", "Housing is a commodity.", "I find a young couple their first home.", "I shelter."],
+    ["The Receptionist", "char-admin", "admin", "I am the face of the corporation,", "directing the angry,", "I am a gatekeeper.", "I help a lost person find their way.", "I welcome."],
+    ["The Researcher", "char-scholar", "scholar", "I spend years on a single question,", "seeking the edge,", "Science is slow.", "I find a breakthrough.", "I discover."],
+    ["The Sailor", "char-nature", "nature", "I battle the oceans,", "finding freedom in waves,", "The sea is unforgiving.", "The wind fills my sails.", "I am free."],
+    ["The Salesman", "char-ceo", "ceo", "I push products onto the unwilling,", "the slick liar,", "Sales is manipulation.", "I sell something that truly helps.", "I persuade."],
+    ["The Security Guard", "char-worker", "worker", "I patrol empty buildings at night,", "alone with thoughts,", "I am a phantom.", "The building is safe because of me.", "I watch."],
+    ["The Social Worker", "char-scholar", "scholar", "I fight for the abused,", "drowning in red tape,", "The system is broken.", "I save a child from a bad home.", "I protect."],
+    ["The Statistician", "char-scholar", "scholar", "I turn suffering into numbers,", "finding patterns,", "Data is cold.", "I prove a pattern that saves lives.", "I count."],
+    ["The Stockbroker", "char-ceo", "ceo", "I gamble with pensions,", "high on the rush,", "The market is a casino.", "I make a family rich.", "I gamble."],
+    ["The Tailor", "char-worker", "worker", "I stitch clothes for the rich,", "barely affording my own,", "Fashion is vanity.", "I make a perfect suit.", "I fit."],
+    ["The Taxi Driver", "char-worker", "worker", "I pick up the drunk and lonely,", "listening to confessions,", "The night is dark.", "I get a crying woman home safe.", "I drive."],
+    ["The Translator", "char-scholar", "scholar", "I translate ancient texts,", "preserving wisdom,", "Meaning is lost in translation.", "I bring a dead language to life.", "I bridge."],
+    ["The Trucker", "char-worker", "worker", "I haul goods across the continent,", "sleeping in the cab,", "The road is endless.", "I deliver the goods on time.", "I move."],
+    ["The Tutor", "char-scholar", "scholar", "I teach rich kids after school,", "wishing for my own,", "Education is unequal.", "A student passes their exam.", "I teach."],
+    ["The Vet", "char-nature", "nature", "I heal broken animals,", "seeing innocence,", "Animals suffer silently.", "I save a beloved dog.", "I heal."],
+    ["The Waiter", "char-worker", "worker", "I serve food to the hungry,", "running on tired feet,", "The service industry is brutal.", "A customer leaves a huge tip.", "I serve."],
+    ["The Welder", "char-worker", "worker", "I fuse metal with fire,", "burning my skin,", "The sparks blind me.", "I build something strong.", "I weld."],
+    ["The Writer", "char-artist", "artist", "I write stories of the forgotten,", "bleeding on the page,", "Words are my only weapon.", "A reader tells me my book saved them.", "I write."],
+    ["The Yoga Instructor", "char-mystic", "mystic", "I guide bodies into stillness,", "searching for peace,", "The world is anxious.", "A student finds peace in my class.", "I breathe."],
+    ["The Zoologist", "char-nature", "nature", "I study the great beasts,", "learning their language,", "The wild is dying.", "I discover a new species.", "I study."],
+    ["The Astrologer", "char-cosmos", "cosmos", "I read the stars for the lost,", "offering hope,", "The stars are silent.", "I give someone a reason to live.", "I read."],
+    ["The Bartender", "char-worker", "worker", "I pour liquid courage,", "listening to broken hearts,", "Alcohol numbs the pain.", "I listen to a man's grief all night.", "I listen."],
+    ["The Bouncer", "char-worker", "worker", "I stand at the club door,", "keeping trouble out,", "The night is violent.", "I stop a fight before it starts.", "I protect."],
+    ["The Carpenter", "char-worker", "worker", "I build furniture with my hands,", "smelling fresh wood,", "Machines are replacing us.", "I build a table for a family.", "I craft."],
+    ["The Data Entry Clerk", "char-admin", "admin", "I type numbers into the system,", "feeling my soul die,", "The work is meaningless.", "I find a way to automate my job.", "I endure."],
+    ["The Dietician", "char-scholar", "scholar", "I plan meals for the sick,", "trying to save them,", "Diet is a privilege.", "I help a diabetic reverse their disease.", "I nourish."],
+    ["The Electrician", "char-worker", "worker", "I wire houses with power,", "risking the shock,", "We are the sparks.", "I light up a dark room.", "I power."],
+    ["The Firefighter", "char-worker", "worker", "I run into burning buildings,", "carrying the helpless,", "Fire is a monster.", "I save a child from the flames.", "I rescue."],
+    ["The Fisherman", "char-nature", "nature", "I cast nets into the dark sea,", "praying for a catch,", "The ocean is overfished.", "I haul in a massive catch.", "I fish."],
+    ["The Handyman", "char-worker", "worker", "I fix leaks and cracks,", "the invisible savior,", "The home is falling apart.", "I save a family from a flood.", "I fix."],
+    ["The Historian", "char-historian", "historian", "I study the mistakes of the past,", "watching them repeat,", "History is a graveyard.", "I uncover a forgotten truth.", "I remember."],
+    ["The Illustrator", "char-artist", "artist", "I draw pictures for stories,", "giving shape to dreams,", "Art is undervalued.", "I see my art on a child's wall.", "I draw."],
+    ["The Insurance Agent", "char-admin", "admin", "I sell the fear of disaster,", "profiting off anxiety,", "Insurance is legalized gambling.", "I pay out a claim that saves a family.", "I protect."],
+    ["The Jeweler", "char-artist", "artist", "I craft gems into rings,", "symbols of fading love,", "Beauty is expensive.", "I make a ring for a proposal.", "I shine."],
+    ["The Locksmith", "char-worker", "worker", "I open doors for the locked out,", "trusted with secrets,", "Security is an illusion.", "I break into a house to save a life.", "I unlock."],
+    ["The Mathematician", "char-scholar", "scholar", "I solve equations of the universe,", "finding truth in numbers,", "Math is cold.", "I prove a theorem that changes the world.", "I calculate."],
+    ["The Mechanic", "char-worker", "worker", "I repair cars of the working class,", "sweating in the garage,", "The machine is a lifeline.", "I fix a single mother's car for free.", "I repair."],
+    ["The Musician", "char-artist", "artist", "I play the songs of the soul,", "hoping someone hears,", "Music is noise to some.", "I see a crowd dancing in joy.", "I play."],
+    ["The Navigator", "char-cosmos", "cosmos", "I chart a course through stars,", "seeking the next world,", "Space is terrifying.", "I find a new path.", "I guide."],
+    ["The Oceanographer", "char-nature", "nature", "I dive into the deep dark,", "exploring the unknown,", "The deep is undiscovered.", "I see a creature never seen before.", "I explore."],
+    ["The Painter", "char-artist", "artist", "I paint the landscape of my mind,", "escaping reality,", "The canvas is my only truth.", "I sell a painting that moves someone to tears.", "I paint."],
+    ["The Philosopher", "char-scholar", "scholar", "I question the nature of reality,", "doubt is my religion,", "Thinking is painful.", "I have a moment of clarity.", "I think."],
+    ["The Pilot", "char-worker", "worker", "I fly above the clouds,", "responsible for hundreds,", "The sky is empty.", "I land a plane in a storm.", "I fly."],
+    ["The Plumber", "char-worker", "worker", "I fix the pipes you ignore,", "getting my hands dirty,", "Shit runs downhill.", "I fix a burst pipe in a desperate home.", "I flow."],
+    ["The Poet", "char-artist", "artist", "I write the words that cannot be spoken,", "capturing the ineffable,", "Poetry is dead.", "A poem changes a man's heart.", "I write."],
+    ["The Police Officer", "char-worker", "worker", "I patrol the dangerous streets,", "fearing for my life,", "The system is broken.", "I talk a suicidal man down from a bridge.", "I serve."],
+    ["The Programmer", "char-admin", "admin", "I write the code that runs the world,", "building a digital prison,", "The code is the new god.", "I build an app that helps the disabled.", "I code."],
+    ["The Psychologist", "char-scholar", "scholar", "I explore the depths of the mind,", "healing wounds,", "The mind is a labyrinth.", "A patient finally finds peace.", "I heal."],
+    ["The Sculptor", "char-artist", "artist", "I carve shape from stone,", "releasing the spirit,", "The stone is stubborn.", "I finish a masterpiece.", "I carve."],
+    ["The Astronomer", "char-cosmos", "cosmos", "I look through the telescope,", "searching for other worlds,", "We are alone in the dark.", "I find a new galaxy.", "I observe."],
+    ["The Athlete", "char-worker", "worker", "I push my body to the limit,", "chasing glory,", "The body breaks.", "I win the championship.", "I run."],
+    ["The Cleaner", "char-worker", "worker", "I wipe down the empty offices,", "invisible to the corp,", "I am a ghost.", "The office is spotless.", "I clean."]
+];
+
+// Map the raw data into the persona objects
+const allPersonas = rawJobs.map(r => {
+    return {
+        name: r[0], class: r[1], title: r[2], intros: [r[3]], actions: [r[4]],
+        reflections: { 
+            default: [r[5]], 
+            love: ["Love is the only thing that keeps me going in this job."], 
+            money: ["Money is tight, but we survive."], 
+            power: ["The power structures crush the ones below."],
+            god: ["God sees my labor when no one else does."],
+            karma: ["What we do comes back to us."]
+        },
+        light: [r[6]],
+        conclusions: [r[7]]
+    };
+});
 
 const getRand = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -424,6 +455,9 @@ function appendMessage(e,t,n=null,s=""){
     if(n){const e=document.createElement('span');e.className=`char-name ${s}`,e.innerText=n,a.appendChild(e)}
     a.innerHTML += t;
     i.appendChild(a);
+    
+    speakText(t, n || "System");
+    i.scrollTop = i.scrollHeight;
 }
 window.onload=loadTexts;
 </script>
